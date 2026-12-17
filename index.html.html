@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemuruh | Tiket Konser</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo">GEMURUH</a>
+  <nav>
+    <a href="#konser">Konser</a>
+    <a href="#cara">Cara pesan</a>
+    <a href="#tiket">Tiket saya</a>
+    <span id="sapaan"></span>
+    <button id="btnAkun" class="btn kecil">Masuk</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <h1>Malam ini milik suara kamu</h1>
+      <p>Senja Elektrik tampil di Jakarta, 20 Februari 2027. Amankan tempatmu sebelum kehabisan.</p>
+      <button class="btn" data-beli="1">Beli tiket Senja Elektrik</button>
+      <div class="hitung" id="hitung"></div>
+    </div>
+    <div class="equalizer" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </section>
+
+  <section id="konser">
+    <h2>Konser mendatang</h2>
+    <div class="alat">
+      <input id="cari" type="search" placeholder="Cari artis atau kota" aria-label="Cari konser">
+      <div id="filter"></div>
+    </div>
+    <div id="daftar" class="grid"></div>
+  </section>
+
+  <section id="cara">
+    <h2>Cara pesan</h2>
+    <ol class="langkah">
+      <li><b>Masuk atau daftar</b>Cukup nama, email, dan kata sandi.</li>
+      <li><b>Pilih tiket</b>Tentukan konser, kelas, dan jumlah.</li>
+      <li><b>Simpan e-tiket</b>Kode tiket muncul di bagian Tiket saya.</li>
+    </ol>
+  </section>
+
+  <section id="tiket">
+    <h2>Tiket saya</h2>
+    <div id="pesanan"></div>
+  </section>
+</main>
+
+<footer>Gemuruh, situs demo. Artis dan acara bersifat fiktif.</footer>
+
+<dialog id="dlgLogin">
+  <form id="formLogin">
+    <h3 id="judulLogin">Masuk</h3>
+    <label id="labelNama" hidden>Nama <input id="nama" autocomplete="name"></label>
+    <label>Email <input id="email" type="email" required></label>
+    <label>Kata sandi <input id="sandi" type="password" minlength="6" required></label>
+    <p class="galat" id="galat" role="alert"></p>
+    <button class="btn" id="btnKirim">Masuk</button>
+    <button type="button" class="tautan" id="ganti">Belum punya akun? Daftar</button>
+    <button type="button" class="tautan" data-tutup>Tutup</button>
+  </form>
+</dialog>
+
+<dialog id="dlgBeli">
+  <form id="formBeli">
+    <h3 id="judulBeli"></h3>
+    <label>Kelas tiket <select id="kelas"></select></label>
+    <label>Jumlah (maksimal 4) <input id="jumlah" type="number" min="1" max="4" value="1" required></label>
+    <p class="total" id="total"></p>
+    <button class="btn">Pesan tiket</button>
+    <button type="button" class="tautan" data-tutup>Batal</button>
+  </form>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
